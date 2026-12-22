@@ -27,6 +27,9 @@ if [ "$(id -u)" = "0" ]; then
   if [ "$uid" -gt 2147483647 ] || [ "$gid" -gt 2147483647 ]; then
     echo "corvus: PUID and PGID must be between 1 and 2147483647" >&2; exit 1
   fi
+  # Drop leading zeros without shell arithmetic, which reads them as octal.
+  while [ "${uid#0}" != "$uid" ]; do uid=${uid#0}; done
+  while [ "${gid#0}" != "$gid" ]; do gid=${gid#0}; done
   data="${CORVUS_DATA_DIR:-/data}"
   mkdir -p "$data"
   if [ "$(stat -c %u:%g "$data")" != "$uid:$gid" ]; then
