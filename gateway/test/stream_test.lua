@@ -307,7 +307,7 @@ local v6list = put(golden)
 link(v6list)
 tick()
 refused(3, v6("20010db8000100020000000000000001"), true)
-refused(7, v4("192.0.2.7"))
+refused(7, v6("00000000000000000000ffffc0000207"))
 T.set_time(1700001300)
 tick()
 n, msg = warns()
@@ -316,7 +316,7 @@ eq(
   msg,
   "corvus: stream 3: refused 1 connections from banned addresses (last: 2001:db8:1:2:0:0:0:1); "
     .. "stream 7: refused 1 connections from banned addresses (last: 192.0.2.7)",
-  "streams in one line"
+  "streams in one line, IPv4-mapped address shown as IPv4"
 )
 
 -- a timer stopped by the worker exit does nothing; init never throws

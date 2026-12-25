@@ -223,11 +223,12 @@ end
 
 local function refuse(id, bin)
   dict():incr("r:" .. id, 1, 0)
+  local addr = ipkey.unmap_bin(bin)
   local r = refused[id]
   if r then
-    r.n, r.last = r.n + 1, bin
+    r.n, r.last = r.n + 1, addr
   else
-    refused[id] = { n = 1, last = bin }
+    refused[id] = { n = 1, last = addr }
   end
   return ngx.exit(ngx.ERROR)
 end
